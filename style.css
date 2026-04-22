@@ -7,6 +7,7 @@
     outline: none;
     scroll-behavior: smooth;
     font-family: system-ui, -apple-system, sans-serif;
+    
 }
 
 :root {
@@ -28,7 +29,7 @@ body {
 }
 
 section {
-    min-width: 200vh;
+    min-width: 100vh;
     padding: 10rem 9% 2rem;
 }
 
@@ -101,7 +102,6 @@ section {
     transition: 0.4s ease;
     margin-top: 50px;
 }
-
 .home-img img:hover {
     box-shadow: 0 0 10px var(--main-color),
         0 0 50px var(--main-color),
@@ -197,6 +197,15 @@ section {
     background: var(--snd-bg-color);
 }
 
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 1rem;
+}
+.about-content {
+    max-width: 600px;
+    font-size: large;
+}
 .about-img img {
     align-self: center;
     object-fit: cover;
@@ -221,53 +230,101 @@ section {
 
 /*projects section code */
 
-.projects h3{
-    margin-bottom: 1.5rem
+.projects {
+    background: var(--bg-color);
+    display: grid;
+    grid-template-rows: repeat(3, 1fr);
+    row-gap: 20px;
 }
 
-.projects-container {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 2rem;
-    flex-wrap: wrap;
+
+figure {
+    position: relative;
+    left: 0;
+    width: 400%;
+    animation: slide 10s infinite;
+}
+
+.silder {
+    width: 100%;
+    height: 3000px;
+    overflow: hidden;
+}
+
+.slide {
+    position: relative;
+    width: 25%;
+    float: left;
+}
+
+.slide h3 {
+    position: absolute;
+    font-size: 3rem;
+    width: 100%;
+    text-align: center;
+    margin-top: 50px;
+    color: var(--text-color);
+    text-shadow: 1px 1px 2px var(--main-color);
+}
+.slide p {
+    position: relative;
+    font-size: 1.6rem;
+    width: 100%;
+    text-align: center;
+    margin-top: 150px;
+    color: var(--text-color);
+    text-shadow: 1px 1px 2px var(--main-color);
+}
+
+.slide img {
+    width: 100%;
     height: 100%;
 }
+ @keyframes slide {
+     0% {
+         left: 100%;
+     }
+     10% {
+         left: 100%;
+     }
+     20% {
+         left: -100%;
+     }
+     30% {
+         left: -100%;
+     }
+     40% {
+         left: -100%;
+     }
+     50% {
+         left: -200%;
+     }
+     55% {
+         left: -300%;
+     }
+     65% {
+         left: -300%;
+     }
+     66% {
+         left: 200%;
+     }
+    74% {
+        left: 200%;
+    }
 
-.projects-container .project-box {
-    flex: 1 1 30rem;
-    background: var(--snd-bg-color);
-    padding: 6rem 2rem 6rem;
-    border-radius: 2rem;
-    text-align: center;
-    border: 0.3rem solid var (var(--bg-color));
-    transition: 0.3s ease;
-}
-
-.projects-container .project-box:hover {
-    border-color: var(--main-color);
-    transform: scale(1.02);
-}
-
-.project-box i {
-    font-size: 2rem;
-    color: var(--main-color);
-    margin-bottom: 1rem;
-}
-
-.project-box h3 {
-    font-size: 1.8rem;
-    color: var(--text-color);
-    margin-bottom: 1rem;
-}
-
-.project-box p {
-    font-size: 1.4rem;
-    color: var(--text-color);
-    margin-bottom: 2rem;
-}
-
-
+     75% {
+         left: 100%;
+     }
+     85% {
+         left: 100%;
+     }
+     95% {
+         left: 100%;
+     }
+     98% {
+         left: 0;
+     }
+    }
 /* contact section code */
 
 .contact {
@@ -316,85 +373,100 @@ section {
  
 .contact form .btn {
     margin-top: 2rem;
+    border-radius: 10px;
+
 }
 
 /*pets section code */
 
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f8f9fa;
-    color: #333;
-    line-height: 1.6;
+    background: var(--bg-color);
+    color: var(--text-color);
+    height: 100vh;
+    overflow-x: hidden;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
 }
 
 header {
     background-color: #c6cdfc;
     color: white;
     padding: 1rem;
-    text-align: center;
+    display: flex;
+    align-items: center;    
+    justify-content: center;
+    position: fixed;
+    width: 100%;
 }
 
 header h1 {
     font-size: 2rem;
 }
 
-.container {
-    max-width: 1200px;
-    margin: auto;
-    padding: 1rem;
+.banner {
+    width: 100%;
+    height: 100vh;
+    text-align: center;
+    position: relative;
+
 }
 
-.pet-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 1.5rem;
+.banner .slider {
+    position: absolute;
+    width: 200px;
+    height: 250px;
+    top: 40%;
+    left: calc(50% - 100px);
+    transform-style: preserve-3d;
+    transform:perspective(1000px);
+    animation: autoRun 20s linear infinite;
 }
 
-.pet-card {
-    background: white;
+@keyframes autoRun {
+    from {
+        transform: perspective(1000px) rotateY(0deg);
+    }
+    to {
+        transform: perspective(1000px) rotateY(360deg);
+    }
+}
+.banner .slider .item {
+    position: absolute;
+    inset: 0 0 0 0;
+    transform:
+        rotateY(calc((var(--position) - 1) * (360 / var(--quantity)) * 1deg))
+        translateZ(550px);
+}
+
+.banner .slider .item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     transition: transform 0.2s ease;
 }
 
-.pet-card:hover {
-    transform: scale(1.03);
-}
-.pet-card .about-img{
-    padding: 2rem;
-    display: flex;
-    justify-content: center;
-    overflow: hidden;
-    object-fit: cover;
-}
-.pet-card img {
-    width: 100px;
-    height: auto;
-    border-radius: 5%;
-}
 
-.pet-card .info {
-    padding: 4rem;
+.arrow-back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    font-size: 3rem;
+    color: white;
+    transition: transform 0.2s ease;
 }
-
-
-.pet-card h2 {
-    margin-bottom: 0.5rem;
-    color: #c6cdfc;
-}
-
-.pet-card p {
-    font-size: 0.9rem;
-    color: #555;
-
+.arrow-back:hover {
+    transform: scale(1.1);
 }
 
 
 footer {
-    text-align: center;
-    padding: 1rem;
     background-color: #c6cdfc;
     color: white;
-    margin-top: 2rem;
+    padding: 1rem;
+    display: flex;
+    align-items: center;    
+    justify-content: center;
+    
+
 }
